@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sayang ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #351327 0%, #160b18 55%, #08060d 100%);
+  color: #ffe6ef;
+  font-family: Georgia, serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+main { position: relative; z-index: 2; padding: 24px; width: 100%; }
+h1 { font-size: clamp(25px, 6vw, 38px); font-weight: normal; }
+#flower {
+  position: relative;
+  width: 210px;
+  height: 250px;
+  margin: 25px auto 10px;
+}
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 0;
+  background: linear-gradient(#a9d58c, #39794e);
+  left: 103px;
+  bottom: 0;
+  border-radius: 10px;
+  animation: stem 2s 1s forwards;
+}
+.leaf {
+  position: absolute;
+  width: 48px;
+  height: 23px;
+  background: #548c61;
+  border-radius: 100% 0 100% 0;
+  bottom: 55px;
+  left: 105px;
+  transform: scale(0);
+  animation: leaf 1s 2.5s forwards;
+}
+.leaf.two {
+  left: 58px;
+  bottom: 85px;
+  transform: rotate(180deg) scale(0);
+  animation-delay: 2.8s;
+}
+.petals {
+  position: absolute;
+  width: 100%;
+  height: 175px;
+  top: 0;
+  left: 0;
+}
+.petal {
+  position: absolute;
+  width: 65px;
+  height: 105px;
+  left: 72px;
+  top: 48px;
+  border-radius: 55% 55% 45% 45%;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  background: linear-gradient(145deg, #ffd0df, #ec6c9c 65%, #a92d68);
+  box-shadow: inset 5px 0 12px #fff5, 0 0 20px #f27aa555;
+  animation: bloom 1.2s forwards;
+}
+.petal:nth-child(1) { animation-delay: 2s; transform: rotate(-65deg) scale(.1); }
+.petal:nth-child(2) { animation-delay: 2.4s; transform: rotate(-32deg) scale(.1); }
+.petal:nth-child(3) { animation-delay: 2.8s; transform: rotate(0deg) scale(.1); }
+.petal:nth-child(4) { animation-delay: 3.2s; transform: rotate(32deg) scale(.1); }
+.petal:nth-child(5) { animation-delay: 3.6s; transform: rotate(65deg) scale(.1); }
+@keyframes bloom {
+  0% { opacity: 0; }
+  100% { opacity: 1; transform: var(--angle) scale(1); }
+}
+.petal:nth-child(1) { --angle: rotate(-65deg) scale(1); }
+.petal:nth-child(2) { --angle: rotate(-32deg) scale(1); }
+.petal:nth-child(3) { --angle: rotate(0deg) scale(1); }
+.petal:nth-child(4) { --angle: rotate(32deg) scale(1); }
+.petal:nth-child(5) { --angle: rotate(65deg) scale(1); }
+@keyframes stem { to { height: 125px; } }
+@keyframes leaf { to { transform: rotate(-15deg) scale(1); } }
+#message {
+  max-width: 440px;
+  margin: 22px auto;
+  min-height: 115px;
+  font-size: clamp(18px, 4vw, 22px);
+  line-height: 1.7;
+  opacity: 0;
+  animation: appear 1.5s 5s forwards;
+}
+@keyframes appear { to { opacity: 1; } }
+.small { color: #dca7ba; font-size: 14px; letter-spacing: 2px; }
+.floating {
+  position: fixed;
+  top: -30px;
+  color: #f5a4c2;
+  opacity: .7;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="small">A LITTLE SOMETHING FOR YOU</div>
+  <h1>Untuk Sayang ❤️</h1>
+  <div id="flower">
+    <div class="stem"></div>
+    <div class="leaf"></div>
+    <div class="leaf two"></div>
+    <div class="petals">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+    </div>
+  </div>
+  <div id="message">
+    Aku minta maaf sayang aku degil dan ga dengar cakap kamu. aku salah dan aku minta maaf yah sayang. Tolong maafin aku yah.
+  </div>
+  <div class="small">With love, always ♡</div>
+</main>
+<script>
+for (let i = 0; i < 22; i++) {
+  const p = document.createElement('div');
+  p.className = 'floating';
+  p.textContent = '✿';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.fontSize = (12 + Math.random() * 18) + 'px';
+  p.style.animationDuration = (7 + Math.random() * 9) + 's';
+  p.style.animationDelay = (-Math.random() * 12) + 's';
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
